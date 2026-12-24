@@ -1,5 +1,5 @@
-v24.22.3 win32 x64 2026-12-24T04:12:11.202Z
-A 61c29a41decb741e67d632667aa01f86483a1196 B 0d25c349990e73f840ee9d375cb269133c5b5044
+v24.22.3 win32 x64 2026-12-24T11:42:54.417Z
+A 61c29a41decb741e67d632667aa01f86483a1196 B 19c07428db038771b0925b31338f8d3ca2c2c895
 A any 5 / 5 []
 B any 5 / 6 [["negative triplicate",-2147483643,5]]
 A odd 5 / 5 []
@@ -45,3 +45,9 @@ opposites wrapped 5 / 6 [["negative triplicate","-1"]]
 opposites low16 5 / 6 [["negative triplicate","-1"]]
 opposites magnitude 5 / 6 [["negative triplicate","undefined"]]
 exploratory opposites rejected 5 of 5; controls 2/2 accepted
+both negative any 5/6 6/7 -5
+both negative odd 5/6 5/7 2147483643
+both negative full 6/6 7/7 -5
+both negative table 6/6 7/7 -5
+both negative once 6/6 6/7 2147483643
+both negative masks 6/6 7/7 -5

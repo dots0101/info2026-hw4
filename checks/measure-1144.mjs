@@ -95,3 +95,26 @@ for (const [id, j, expected] of [
   assert.deepEqual(rejected, expected);
   console.log("exploratory",id,"rejected",rejected.length,"of 5; controls 2/2 accepted");
 }
+
+// Independent exploratory set: append one in-memory row to the shipped six.
+const once = xs => bits(xs,31) | ((xs.filter(x => x < 0).length === 1) << 31);
+function masks(xs) {
+  let ones = 0, twos = 0;
+  for (const x of xs) {
+    ones = (ones ^ x) & ~twos;
+    twos = (twos ^ x) & ~ones;
+  }
+  return ones;
+}
+const negativePair = {label:"both negative", input:[[-7,-5,-7,-7]], expected:-5};
+const seven = {...next, cases:[...next.cases,negativePair]};
+for (const [name,solve] of Object.entries({...programs,once,masks})) {
+  const counts = [next,seven].map(j => j.cases.filter(row =>
+    checkAnswer(j,row,solve(...row.input))).length);
+  const value = solve(...negativePair.input);
+  const wrong = name === "odd" || name === "once";
+  const first = ["any","odd"].includes(name) ? 5 : 6;
+  assert.deepEqual(counts,[first,first+(wrong ? 0 : 1)]);
+  assert.equal(value,wrong ? 2147483643 : -5);
+  console.log("both negative",name,counts[0]+"/6",counts[1]+"/7",value);
+}
