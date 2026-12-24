@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-21",
+  "src": "c074b197449209d85b58d672ee7b75d5d6d26178",
+  "group": "early",
+  "mode": "local",
+  "modelCheck": false,
+  "sha256": "7ece6757e78cd4009f3a9f427fe41a966ca1e29af91ea6d6243de88eaa4138ea",
+  "jobItems": 5,
+  "sections": [
+    [
+      "summary",
+      1
+    ],
+    [
+      "education",
+      1
+    ],
+    [
+      "skills",
+      1
+    ],
+    [
+      "projects",
+      3
+    ]
+  ],
+  "hasPhoto": false,
+  "findings": [],
+  "assessOrder": true,
+  "uncertainResults": true
+}

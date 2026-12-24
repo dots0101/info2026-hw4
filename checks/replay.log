@@ -1,0 +1,212 @@
+v24.22.1 win32 x64
+> node interviews.mjs
+LC9 1221 [ 12, 12, true ]
+LC9 12321 [ 12, 123, true ]
+LC9 12331 [ 12, 133, false ]
+LC9 21 [ 0, 12, false ]
+LC9 7 [ 0, 7, true ]
+LC69 0 0
+LC69 1 1
+LC69 8 2
+LC69 9 3
+LC69 10 3
+LC69 2147483647 46340
+LC383 a a pass
+LC383 aa a length
+LC383 aa ab count
+LC383 aa aa pass
+LC383 ab abcdef pass
+LC383 acdbef abcdef pass
+LC26 [ 3, [ -1, 0, 2 ] ] [ 4, 7, 4, 9 ] [ 4, 7, 9 ]
+LC20 ) [ 'empty', 0 ]
+LC20 (] [ 'mismatch', 1, ')', 0 ]
+LC20 (() [ 'left', 0 ]
+LC20 ([)] [ 'mismatch', 2, ']', 1 ]
+LC20 {[()]} [ 'ok' ]
+LC1 [ 3, 3, 8 ] 6 [ 0, 1 ]
+LC1 [ 3, 2, 4 ] 6 [ 1, 2 ]
+LC1 [ -2, 5 ] 3 [ 0, 1 ]
+LC1 multiple pairs [ 1, 2, 2, 3 ] 4 [ 0, 3 ] [ 1, 2 ]
+PR 860
+> git rev-parse HEAD
+b360eaabe5309740e771eb2b4f2163c85ccb7c0e
+> git status --porcelain --untracked-files=no
+
+> node --test --test-isolation=none --test-name-pattern=^factorial-trailing-zeroes tests/browser/compiler-explorer.test.js
+✔ factorial-trailing-zeroes checks repeated factors across the input range (2.0425ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 204.3345
+> node <checks>\probe.mjs 860
+860 d304d324 cases 5 incorrect accepted 8 / 8, control 5 passes by mutant 5,5,5,5,5,5,5,5
+860 b360eaab cases 12 incorrect accepted 0 / 8, control 12 passes by mutant 6,9,8,11,11,11,11,11
+PR 942
+> git rev-parse HEAD
+8003272c6545c6c951f566782299093e21bb1b65
+> git status --porcelain --untracked-files=no
+
+> node --test --test-isolation=none --test-name-pattern=^insert-interval tests/browser/compiler-explorer.test.js
+✔ insert-interval cases reject an early last-block read and a kept block start (2.2087ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.5849
+> node <checks>\probe.mjs 942
+942 80808a9b control, inclusive, strict, point 6,6,6,6 of 6
+942 8003272c control, inclusive, strict, point 7,6,6,7 of 7
+point witness [[1,4]] [[3,4]]
+strict enclosure 7 of 7 [[1,6]] [[3,6]]
+PR 1008
+> git rev-parse HEAD
+07916842986a96133d0e574f9693b5947e8dd52f
+> git status --porcelain --untracked-files=no
+
+> node --test --test-isolation=none tests/browser/compiler-explorer-integer-to-roman.test.js tests/browser/compiler-explorer-roman-to-integer.test.js
+✔ integer-to-roman cases need every subtractive pair (0.7732ms)
+✔ roman-to-integer cases need every subtractive pair (0.2284ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23.5653
+> node <checks>\probe.mjs 1008
+1008 3f68f6a7 after-MM controls 6 6 wrong 6 6 first only 4
+1008 07916842 after-MM controls 7 7 wrong 7 7 first only 4
+no second subtraction 3 of 7
+other pairs present with CD [["CDXLIV","IV","XL"]]
+adjacent hundreds witness MMCD MMCCCC 2600
+> node ../eval1008.mjs 3f68f6a7 07916842 3f68f6a7 07916842
+controls: 0 disagreements on 1..3999
+corpus sha256 0cc9ca5c01aad91550f7e82e50f4345013f2bfbfbd5e37c58360ef522f4cfd00
+3f68f6a7 integer-to-roman (web/judges/film-credits-year-stamp.json a0f2a10aefe6) mutants accepted 1/6
+  no IV: 3/6
+  no IX: 5/6
+  no XL: 4/6
+  no XC: 5/6
+  no CD: 6/6 ACCEPTED
+  no CM: 4/6
+  table (control): 6/6 ACCEPTED
+  digit by digit (control): 6/6 ACCEPTED
+3f68f6a7 roman-to-integer (web/judges/archive-volume-numbers.json 647d5009146a) mutants accepted 1/6
+  no IV: 4/6
+  no IX: 5/6
+  no XL: 5/6
+  no XC: 5/6
+  no CD: 6/6 ACCEPTED
+  no CM: 5/6
+  pair table (control): 6/6 ACCEPTED
+  left-to-right scan (control): 6/6 ACCEPTED
+07916842 integer-to-roman (web/judges/film-credits-year-stamp.json b47b8cfe324b) mutants accepted 0/6
+  no IV: 3/7
+  no IX: 6/7
+  no XL: 4/7
+  no XC: 6/7
+  no CD: 6/7
+  no CM: 5/7
+  table (control): 7/7 ACCEPTED
+  digit by digit (control): 7/7 ACCEPTED
+07916842 roman-to-integer (web/judges/archive-volume-numbers.json bf98615527cd) mutants accepted 0/6
+  no IV: 4/7
+  no IX: 6/7
+  no XL: 5/7
+  no XC: 6/7
+  no CD: 6/7
+  no CM: 6/7
+  pair table (control): 7/7 ACCEPTED
+  left-to-right scan (control): 7/7 ACCEPTED
+3f68f6a7 integer-to-roman (web/judges/film-credits-year-stamp.json a0f2a10aefe6) mutants accepted 1/6
+  no IV: 3/6
+  no IX: 5/6
+  no XL: 4/6
+  no XC: 5/6
+  no CD: 6/6 ACCEPTED
+  no CM: 4/6
+  table (control): 6/6 ACCEPTED
+  digit by digit (control): 6/6 ACCEPTED
+3f68f6a7 roman-to-integer (web/judges/archive-volume-numbers.json 647d5009146a) mutants accepted 1/6
+  no IV: 4/6
+  no IX: 5/6
+  no XL: 5/6
+  no XC: 5/6
+  no CD: 6/6 ACCEPTED
+  no CM: 5/6
+  pair table (control): 6/6 ACCEPTED
+  left-to-right scan (control): 6/6 ACCEPTED
+07916842 integer-to-roman (web/judges/film-credits-year-stamp.json b47b8cfe324b) mutants accepted 0/6
+  no IV: 3/7
+  no IX: 6/7
+  no XL: 4/7
+  no XC: 6/7
+  no CD: 6/7
+  no CM: 5/7
+  table (control): 7/7 ACCEPTED
+  digit by digit (control): 7/7 ACCEPTED
+07916842 roman-to-integer (web/judges/archive-volume-numbers.json bf98615527cd) mutants accepted 0/6
+  no IV: 4/7
+  no IX: 6/7
+  no XL: 5/7
+  no XC: 6/7
+  no CD: 6/7
+  no CM: 6/7
+  pair table (control): 7/7 ACCEPTED
+  left-to-right scan (control): 7/7 ACCEPTED
+PR 1102
+> git rev-parse HEAD
+2a5a05f5dcfc8b56e7c00076b8fd29e58fd559cc
+> git status --porcelain --untracked-files=no
+
+> node --test --test-isolation=none tests/browser/compiler-explorer-unique-paths-ii.test.js
+✔ unique-paths-ii cases reject routes counted past a shelf on either edge (1.3646ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21.0275
+> node <checks>\probe.mjs 1102
+1102 44daa593 control, width>1 reset 6 6 of 6
+1102 2a5a05f5 control, width>1 reset 7 7 of 7
+two columns 1 2
+> node ../eval1102.mjs 44daa593 2a5a05f5
+node v24.22.1, script sha256 43e2496e02c2f75b047a9571cd042cf2f37f70c236a34c46fe6159ec659c4496
+
+44daa593 (6 cases)
+  control Control: 2-D table                               6/6  [[0],[1],[0]] -> 0  rejected by: -
+  control Control: 1-D row                                 6/6  [[0],[1],[0]] -> 0  rejected by: -
+  target  1-D row resets the first column to 1             6/6  [[0],[1],[0]] -> 1  rejected by: -
+  target  2-D first column filled cell by cell             6/6  [[0],[1],[0]] -> 1  rejected by: -
+  guard   Mirror: 1-D column resets the first row to 1     5/6  [[0],[1],[0]] -> 0  rejected by: single row blocked path
+  guard   Mirror: 2-D first row filled cell by cell        5/6  [[0],[1],[0]] -> 0  rejected by: single row blocked path
+  guard   1-D row skips a blocked cell without clearing it 2/6  [[0],[1],[0]] -> 1  rejected by: center obstacle, start blocked, finish blocked, one shelf off center
+  guard   2-D table assumes the start is open              5/6  [[0],[1],[0]] -> 0  rejected by: start blocked
+  guard   2-D table ignores shelving                       0/6  [[0],[1],[0]] -> 1  rejected by: center obstacle, small detour, start blocked, finish blocked, single row blocked path, one shelf off center
+  rejected: targets 0/2, guards 5/5, controls 0/2
+
+2a5a05f5 (7 cases)
+  control Control: 2-D table                               7/7  [[0],[1],[0]] -> 0  rejected by: -
+  control Control: 1-D row                                 7/7  [[0],[1],[0]] -> 0  rejected by: -
+  target  1-D row resets the first column to 1             6/7  [[0],[1],[0]] -> 1  rejected by: single column blocked path
+  target  2-D first column filled cell by cell             6/7  [[0],[1],[0]] -> 1  rejected by: single column blocked path
+  guard   Mirror: 1-D column resets the first row to 1     6/7  [[0],[1],[0]] -> 0  rejected by: single row blocked path
+  guard   Mirror: 2-D first row filled cell by cell        6/7  [[0],[1],[0]] -> 0  rejected by: single row blocked path
+  guard   1-D row skips a blocked cell without clearing it 2/7  [[0],[1],[0]] -> 1  rejected by: center obstacle, start blocked, finish blocked, one shelf off center, single column blocked path
+  guard   2-D table assumes the start is open              6/7  [[0],[1],[0]] -> 0  rejected by: start blocked
+  guard   2-D table ignores shelving                       0/7  [[0],[1],[0]] -> 1  rejected by: center obstacle, small detour, start blocked, finish blocked, single row blocked path, one shelf off center, single column blocked path
+  rejected: targets 2/2, guards 5/5, controls 0/2
+
+missing results: 0
+All requested commands exited successfully.
