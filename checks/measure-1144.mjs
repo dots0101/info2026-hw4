@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 const { checkAnswer } = await import(pathToFileURL("web/lib.js"));
 const git = (...args) => execFileSync("git", args, { encoding: "utf8" }).trim();
 const head = git("rev-parse", "HEAD");
-const base = "61c29a41decb741e67d632667aa01f86483a1196";
+const base = "0348abe5035f13ff58f7d26de9321219a2476efb";
 const judge = "web/judges/replica-write-audit.json";
 assert.equal(git("diff", base, "--", "web/lib.js", "web/problem-pages.json"), "");
 const load = rev => JSON.parse(git("show", rev + ":" + judge));
@@ -118,3 +118,36 @@ for (const [name,solve] of Object.entries({...programs,once,masks})) {
   assert.equal(value,wrong ? 2147483643 : -5);
   console.log("both negative",name,counts[0]+"/6",counts[1]+"/7",value);
 }
+
+// Follow-up candidates. Keep the six shipped rows intact and clone input for sort.
+const ends = xs => {
+  xs.sort((a,b) => a-b);
+  return xs[0] !== xs[1] ? xs[0] : xs.at(-1);
+};
+const middle = {label:"between triplicates", input:[[-7,5,-7,8,8,-7,8]], expected:5};
+const opposite = {label:"opposite values", input:[[-M,M,-M,-M]], expected:M};
+const group = {any:programs.any, odd:programs.odd, ...extra, ends, full:programs.full, table:programs.table};
+const baseline = JSON.stringify(next);
+for (const [label,rows,want] of [
+  ["six",[],["any","odd"]],
+  ["middle",[middle],["any","odd","ends"]],
+  ["opposite",[opposite],["any","odd","wrapped","low16","magnitude"]],
+  ["both",[middle,opposite],["any","odd","wrapped","low16","magnitude","ends"]]
+]) {
+  const j = {...next, cases:[...next.cases,...rows]};
+  const rejected = [];
+  for (const [name,solve] of Object.entries(group)) {
+    const outputs = j.cases.map(row => solve(...structuredClone(row.input)));
+    const missing = j.cases.filter((row,i) => {
+      const accepted = checkAnswer(j,row,outputs[i]);
+      assert.equal(accepted,outputs[i] === row.expected);
+      return !accepted;
+    });
+    if (missing.length) rejected.push(name);
+    console.log("followup",label,name,j.cases.length-missing.length+"/"+j.cases.length,
+      outputs.slice(6).map(String).join(",") || "-");
+  }
+  assert.deepEqual(rejected,want);
+  console.log(label,"rejected",rejected.length,"of 6; controls 2/2 accepted");
+}
+assert.equal(JSON.stringify(next),baseline);

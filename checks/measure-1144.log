@@ -1,5 +1,5 @@
-v24.22.3 win32 x64 2026-12-24T11:42:54.417Z
-A 61c29a41decb741e67d632667aa01f86483a1196 B 19c07428db038771b0925b31338f8d3ca2c2c895
+v24.22.3 win32 x64 2026-12-25T13:17:46.367Z
+A 0348abe5035f13ff58f7d26de9321219a2476efb B 8072809fedea5fa2bbc6ee12a7a22eaf9f6c7ab3
 A any 5 / 5 []
 B any 5 / 6 [["negative triplicate",-2147483643,5]]
 A odd 5 / 5 []
@@ -51,3 +51,39 @@ both negative full 6/6 7/7 -5
 both negative table 6/6 7/7 -5
 both negative once 6/6 6/7 2147483643
 both negative masks 6/6 7/7 -5
+followup six any 5/6 -
+followup six odd 5/6 -
+followup six wrapped 6/6 -
+followup six low16 6/6 -
+followup six magnitude 6/6 -
+followup six ends 6/6 -
+followup six full 6/6 -
+followup six table 6/6 -
+six rejected 2 of 6; controls 2/2 accepted
+followup middle any 5/7 -2147483643
+followup middle odd 5/7 -2147483643
+followup middle wrapped 7/7 5
+followup middle low16 7/7 5
+followup middle magnitude 7/7 5
+followup middle ends 6/7 8
+followup middle full 7/7 5
+followup middle table 7/7 5
+middle rejected 3 of 6; controls 2/2 accepted
+followup opposite any 5/7 -1
+followup opposite odd 5/7 -1
+followup opposite wrapped 6/7 -1
+followup opposite low16 6/7 -1
+followup opposite magnitude 6/7 undefined
+followup opposite ends 7/7 2147483647
+followup opposite full 7/7 2147483647
+followup opposite table 7/7 2147483647
+opposite rejected 5 of 6; controls 2/2 accepted
+followup both any 5/8 -2147483643,-1
+followup both odd 5/8 -2147483643,-1
+followup both wrapped 7/8 5,-1
+followup both low16 7/8 5,-1
+followup both magnitude 7/8 5,undefined
+followup both ends 7/8 8,2147483647
+followup both full 8/8 5,2147483647
+followup both table 8/8 5,2147483647
+both rejected 6 of 6; controls 2/2 accepted
