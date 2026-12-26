@@ -1,5 +1,5 @@
-v24.22.3 win32 x64 2026-12-25T13:17:46.367Z
-A 0348abe5035f13ff58f7d26de9321219a2476efb B 8072809fedea5fa2bbc6ee12a7a22eaf9f6c7ab3
+v24.22.3 win32 x64 2026-12-26T15:58:05.926Z
+A 0348abe5035f13ff58f7d26de9321219a2476efb B 5796ee8d1027fa89eff169a3591de13b245dccb8
 A any 5 / 5 []
 B any 5 / 6 [["negative triplicate",-2147483643,5]]
 A odd 5 / 5 []
@@ -87,3 +87,5 @@ followup both ends 7/8 8,2147483647
 followup both full 8/8 5,2147483647
 followup both table 8/8 5,2147483647
 both rejected 6 of 6; controls 2/2 accepted
+A bits 0 to 30 only 4 / 5 [["negative unique value",2147483644,-4]]
+B bits 0 to 30 only 5 / 6 [["negative unique value",2147483644,-4]]

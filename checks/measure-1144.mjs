@@ -151,3 +151,16 @@ for (const [label,rows,want] of [
   console.log(label,"rejected",rejected.length,"of 6; controls 2/2 accepted");
 }
 assert.equal(JSON.stringify(next),baseline);
+
+// Separate diagnostic. This counter was not in the original paired sample.
+for (const [rev, j] of [["A", old], ["B", next]]) {
+  const misses = [];
+  for (const row of j.cases) {
+    const result = bits(row.input[0], 31);
+    const ok = checkAnswer(j, row, result);
+    assert.equal(ok, result === row.expected);
+    if (!ok) misses.push([row.label, result, row.expected]);
+  }
+  assert.deepEqual(misses, [["negative unique value", 2147483644, -4]]);
+  console.log(rev, "bits 0 to 30 only", j.cases.length-1, "/", j.cases.length, JSON.stringify(misses));
+}
